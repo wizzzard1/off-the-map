@@ -8,8 +8,85 @@
   <link rel="stylesheet" href="src/css/styles.css">
 </head>
 <body id="home">
-  <main id="content" class="container" aria-label="Main content">
-    <h1>Off the Map</h1>
+  <a class="skip-link" href="#content">Skip to main content</a>
+
+  <header class="site-header container">
+    <a class="brand" href="#home" aria-label="Off the Map, home">off the map.</a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="#trails">Trails</a></li>
+        <li><a href="#tips">Tips</a></li>
+        <li><a href="#project">Project</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="content" class="container" aria-label="Main content" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Trails of Catalonia</p>
+        <h1 id="hero-title">The trail starts here.</h1>
+        <p class="lead">
+          Discover a quieter way to experience the landscape:
+          on foot, at your own pace and with curiosity.
+        </p>
+        <a class="primary-link" href="#trails">
+          Explore the trails <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <img class="hero-image"
+        src="mountain.png"
+        width="1536" height="1024"
+        alt="A rocky trail among mountains and pine trees in an imagined Mediterranean landscape."
+        fetchpriority="high">
+    </section>
+
+    <section id="trails" class="routes" aria-labelledby="routes-title">
+      <div class="section-heading">
+        <h2 id="routes-title">Choose your path</h2>
+        <p>Three landscapes to inspire your next outdoor adventure.</p>
+      </div>
+
+      <div class="route-grid">
+        <article class="route-card route-card--coast">
+          <p class="route-type">Coast</p>
+          <h3>Along the coast</h3>
+          <p>Open trails, sea breezes and views over the horizon.</p>
+          <p class="difficulty">Suggested difficulty: easy</p>
+        </article>
+
+        <article class="route-card route-card--forest">
+          <p class="route-type">Forest</p>
+          <h3>Beneath the trees</h3>
+          <p>Shaded paths to slow down and listen to the sounds of the forest.</p>
+          <p class="difficulty">Suggested difficulty: moderate</p>
+        </article>
+
+        <article class="route-card route-card--mountain">
+          <p class="route-type">Mountains</p>
+          <h3>Head for the heights</h3>
+          <p>Rocky terrain and wide-open views for more challenging walks.</p>
+          <p class="difficulty">Suggested difficulty: hard</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="tips" class="tips" aria-labelledby="tips-title">
+      <div>
+        <h2 id="tips-title">Before you go</h2>
+        <p class="tips-intro">Plan your walk in advance.</p>
+      </div>
+      <ul class="tips-list">
+        <li>Check the weather forecast.</li>
+        <li>Bring water, suitable footwear and a map.</li>
+        <li>Stay on the trails and leave no litter.</li>
+      </ul>
+    </section>
   </main>
+
+  <footer class="site-footer container" id="project" tabindex="-1">
+    <p>off the map.</p>
+    <p>2026</p>
+  </footer>
 </body>
 </html>
