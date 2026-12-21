@@ -111,7 +111,7 @@ img {
 
 .brand {
   display: inline-block;
-  color: #df773b;
+  color: var(--focus);
   font: 700 1.75rem/1.3 var(--heading-font);
   letter-spacing: -0.055em;
   text-decoration: none;
