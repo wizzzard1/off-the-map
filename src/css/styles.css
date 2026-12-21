@@ -1,0 +1,363 @@
+/* 1. Design tokens and base styles */
+:root {
+  --bg: #f7f5ef;
+  --surface: #fffdf8;
+  --ink: #253c2e;
+  --muted: #425548;
+  --line: #d5dacd;
+  --white: #ffffff;
+  --light-text: #e1e9da;
+  --coast: #55775d;
+  --forest: #df773b;
+  --mountain: #647a85;
+  --focus: #a03b19;
+  --heading-font: Georgia, 'Times New Roman', serif;
+  --body-font: Arial, Helvetica, sans-serif;
+  --container: 74rem;
+  --gutter: 1.25rem;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 1rem;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body-font);
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, p, ul {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  font-family: var(--heading-font);
+  font-weight: 400;
+  line-height: 1.16;
+}
+
+h1 {
+  font-size: clamp(2.875rem, 5vw, 4.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+
+h2 {
+  font-size: clamp(2rem, 3vw, 2.5rem);
+  letter-spacing: -0.035em;
+}
+
+h3 {
+  font-size: clamp(1.625rem, 2vw, 1.75rem);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.container {
+  width: min(var(--container), calc(100% - var(--gutter) * 2));
+  margin-inline: auto;
+}
+
+:focus-visible {
+  outline: 0.1875rem solid var(--focus);
+  outline-offset: 0.25rem;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 10;
+  top: 0.5rem;
+  left: 0.5rem;
+  transform: translateY(-200%);
+  padding: 0.75rem 1rem;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* 2. Header: Flexbox aligns the brand and navigation */
+.site-header {
+  min-height: 5.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.5rem;
+  padding-block: 0.75rem;
+  border-bottom: 0.0625rem solid var(--line);
+}
+
+.brand {
+  display: inline-block;
+  color: var(--focus);
+  font: 700 1.75rem/1.3 var(--heading-font);
+  letter-spacing: -0.055em;
+  text-decoration: none;
+}
+
+.nav-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+
+.nav-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-list a:hover,
+.brand:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
+/* 3. Hero: one column by default, two on large screens */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+  align-items: center;
+}
+
+.eyebrow {
+  margin-bottom: 0.75rem;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.145em;
+  font-weight: 700;
+}
+
+.lead {
+  margin-block: 1.125rem 1.5rem;
+  max-width: 27.5rem;
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.primary-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 3.125rem;
+  padding: 0.875rem 1.375rem;
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.primary-link:hover {
+  background: #365a43;
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+
+.hero-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* 4. Route cards: CSS Grid for the layout, Flexbox for card internals */
+.routes {
+  margin-top: 3rem;
+}
+
+.section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  margin-bottom: 1.25rem;
+}
+
+.section-heading p {
+  max-width: 25.625rem;
+  color: var(--muted);
+}
+
+.route-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.875rem;
+}
+
+.route-card {
+  --accent: var(--coast);
+  display: flex;
+  flex-direction: column;
+  min-height: 13.4375rem;
+  padding: 1.375rem;
+  background: var(--surface);
+  border: 0.0625rem solid var(--line);
+  border-top: 0.25rem solid var(--accent);
+}
+
+.route-card--forest { --accent: var(--forest); }
+.route-card--mountain { --accent: var(--mountain); }
+
+.route-card .route-type {
+  margin-bottom: 0.875rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.095em;
+  text-transform: uppercase;
+}
+
+.route-card h3 + p {
+  margin-top: 0.875rem;
+  color: var(--muted);
+}
+
+.route-card .difficulty {
+  margin-top: auto;
+  padding-top: 1.25rem;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+/* 5. Advice and footer */
+.tips {
+  margin-top: 3rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.375rem;
+  padding: 1.625rem;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.tips-intro {
+  margin-top: 0.75rem;
+  color: var(--light-text);
+}
+
+.tips-list {
+  display: grid;
+  align-content: center;
+  gap: 0.625rem;
+  padding-left: 1.25rem;
+}
+
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 2.25rem;
+  padding-block: 1.25rem;
+  border-top: 0.0625rem solid var(--line);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* 6. Tablet — the base mobile layout is progressively enhanced */
+@media (min-width: 43.75rem) {
+  :root { --gutter: 2rem; }
+
+  .site-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav-list { gap: 2rem; }
+  .nav-list a { font-size: 0.9375rem; min-height: 2.75rem; }
+
+  .hero { gap: 2rem; }
+  .hero-image { aspect-ratio: 16 / 9; }
+
+  .route-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .route-card { min-height: 14.6875rem; padding: 1.625rem; }
+
+  .tips { padding: 2rem; }
+  .site-footer { flex-direction: row; justify-content: space-between; gap: 1rem; }
+}
+
+/* 7. Desktop — grid proportions follow the original reference */
+@media (min-width: 64rem) {
+  .hero {
+    grid-template-columns: minmax(0, 508fr) minmax(0, 628fr);
+    gap: 3rem;
+    margin-top: 3rem;
+  }
+
+  .hero-copy { padding-block: 1.5rem; }
+  .eyebrow { margin-bottom: 1rem; }
+  .lead { margin-block: 1.5rem 2rem; }
+
+  .hero-image {
+    width: 100%;
+    height: clamp(20rem, 35vw, 27.5rem);
+    aspect-ratio: auto;
+  }
+
+  .routes { margin-top: 4.75rem; }
+
+  .section-heading {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.75rem;
+    margin-bottom: 1.625rem;
+  }
+
+  .route-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .tips {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 3rem;
+    padding: 2.75rem;
+    margin-top: 4.5rem;
+  }
+
+  .site-footer {
+    margin-top: 3rem;
+    padding-block: 1.5rem;
+    align-items: center;
+  }
+}
+
+/* 8. Print: preserve colors and avoid splitting individual cards */
+@media print {
+  .skip-link { display: none; }
+  body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .route-card, .hero-image, .tips { break-inside: avoid; }
+}
