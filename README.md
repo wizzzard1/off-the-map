@@ -6,7 +6,7 @@ Off the Map is an accessible, responsive hiking website based on an original vis
 
 This is the vanilla implementation for IT Academy's Responsive and Accessible Layout exercise. It is built with plain HTML and CSS, without JavaScript, frameworks, build tools, or external dependencies.
 
-The landscape image was sourced from the internet. The route descriptions are illustrative and do not represent official hiking itineraries.
+The landscape image was sourced from the internet.
 
 ## Preview
 
