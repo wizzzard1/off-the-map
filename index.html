@@ -82,6 +82,52 @@
         <li>Stay on the trails and leave no litter.</li>
       </ul>
     </section>
+
+    <section id="plan" class="plan" aria-labelledby="plan-title">
+      <div class="plan-heading">
+        <h2 id="plan-title">Plan your next hike</h2>
+        <p>Discover a trail that suits your preferences.</p>
+      </div>
+
+      <form class="hike-form" method="post" aria-describedby="plan-note">
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="name@example.com"
+            autocomplete="email"
+            required>
+        </div>
+
+        <fieldset class="landscape-group">
+          <legend>Preferred landscape</legend>
+          <div class="landscape-options">
+            <label>
+              <input type="radio" name="landscape" value="coast" required>
+              Coast
+            </label>
+            <label>
+              <input type="radio" name="landscape" value="forest">
+              Forest
+            </label>
+            <label>
+              <input type="radio" name="landscape" value="mountains">
+              Mountains
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="form-group">
+          <label for="date">Preferred date</label>
+          <input type="date" id="date" name="date" required>
+        </div>
+
+        <button class="primary-link" type="submit">Request a route</button>
+        <p id="plan-note" class="form-note">Prototype form — route requests are not processed.</p>
+      </form>
+    </section>
   </main>
 
   <footer class="site-footer container" id="project" tabindex="-1">
